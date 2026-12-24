@@ -13,3 +13,4 @@ package.json
 package-lock.json
 deploy.sh
 .DS_Store
+test-rows.js
