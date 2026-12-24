@@ -304,7 +304,7 @@ function pageHome(){
     <div class="section"><div class="dark-card">
       <div class="section-head"><h2>Today</h2><a href="#/planner">Open planner</a></div>
       <div class="list">${targets.length?targets.map(c=>`
-        <div class="item">
+        <div class="item" data-go="#/subjects/${slugFor(c.sub)}/${c.id}">
           <div class="body"><div class="t"><a href="#/subjects/${slugFor(c.sub)}/${c.id}">${esc(c.name)}</a></div>
           <div class="s"><span class="chip">${esc(c.sub.name)}</span><span class="chip">${c.min?Math.round(c.min)+" min":"read"}</span>${c.topics?`<span class="chip">${topicCount(c)}</span>`:""}</div></div>
           ${tickEl(c.id+":watch",ticked(c,"watch"),"Mark lecture watched")}
@@ -463,7 +463,7 @@ function pageSubject(sl){
     if(c.skipped) return `<div class="item"><div class="body"><div class="t" style="color:var(--faint)">${c.n}. ${esc(c.name)}</div>
       <div class="s"><span class="chip">Skipped · zero marks</span></div></div></div>`;
     const done=chapterDone(c);
-    return ghead+`<div class="item">
+    return ghead+`<div class="item" data-go="#/subjects/${sl}/${c.id}">
       <div class="body">
         <div class="t"><a href="#/subjects/${sl}/${c.id}">${c.n}. ${esc(c.name)}</a></div>
         <div class="s">
@@ -686,10 +686,10 @@ function searchHTML(q){
   const total=h.chapters.length+h.topics.length+h.formulas.length+h.notes.length;
   if(!total) return `<div class="card" style="margin-top:16px"><p class="eyebrow">Nothing found</p><p style="margin-top:8px">No chapter, topic, formula or note matches "${esc(q)}".</p></div>`;
   const sec=(title,rows)=>rows.length?`<div class="section"><div class="section-head"><h2 style="font-size:16px">${title}</h2><span class="tiny">${rows.length}</span></div><div class="list">${rows.join("")}</div></div>`:"";
-  return sec("Chapters",h.chapters.map(c=>`<div class="item"><div class="body"><div class="t"><a href="#/subjects/${slugFor(c.sub)}/${c.id}">${esc(c.name)}</a></div><div class="s"><span class="chip">${esc(c.sub.name)}</span><span class="chip">Chapter ${c.n}</span></div></div></div>`))
-   + sec("Topics",h.topics.map(x=>`<div class="item"><div class="body"><div class="t"><a href="#/subjects/${slugFor(x.c.sub)}/${x.c.id}">${esc(x.t)}</a></div><div class="s"><span class="chip">${esc(x.c.name)}</span></div></div></div>`))
-   + sec("Formulas",h.formulas.map(x=>`<div class="item"><div class="body"><div class="t"><a href="#/subjects/${slugFor(x.c.sub)}/${x.c.id}/revision">${esc(x.f.n)}</a></div><div class="s"><span class="chip">${esc(x.c.name)}</span></div></div></div>`))
-   + sec("Your notes",h.notes.map(x=>`<div class="item"><div class="body"><div class="t"><a href="#/subjects/${slugFor(x.c.sub)}/${x.c.id}/learn">${esc(x.c.name)}</a></div><p class="tiny" style="margin:6px 0 0">${esc(String(x.text).slice(0,160))}</p></div></div>`));
+  return sec("Chapters",h.chapters.map(c=>`<div class="item" data-go="#/subjects/${slugFor(c.sub)}/${c.id}"><div class="body"><div class="t"><a href="#/subjects/${slugFor(c.sub)}/${c.id}">${esc(c.name)}</a></div><div class="s"><span class="chip">${esc(c.sub.name)}</span><span class="chip">Chapter ${c.n}</span></div></div></div>`))
+   + sec("Topics",h.topics.map(x=>`<div class="item" data-go="#/subjects/${slugFor(x.c.sub)}/${x.c.id}"><div class="body"><div class="t"><a href="#/subjects/${slugFor(x.c.sub)}/${x.c.id}">${esc(x.t)}</a></div><div class="s"><span class="chip">${esc(x.c.name)}</span></div></div></div>`))
+   + sec("Formulas",h.formulas.map(x=>`<div class="item" data-go="#/subjects/${slugFor(x.c.sub)}/${x.c.id}/revision"><div class="body"><div class="t"><a href="#/subjects/${slugFor(x.c.sub)}/${x.c.id}/revision">${esc(x.f.n)}</a></div><div class="s"><span class="chip">${esc(x.c.name)}</span></div></div></div>`))
+   + sec("Your notes",h.notes.map(x=>`<div class="item" data-go="#/subjects/${slugFor(x.c.sub)}/${x.c.id}/learn"><div class="body"><div class="t"><a href="#/subjects/${slugFor(x.c.sub)}/${x.c.id}/learn">${esc(x.c.name)}</a></div><p class="tiny" style="margin:6px 0 0">${esc(String(x.text).slice(0,160))}</p></div></div>`));
 }
 function pageSearch(){
   return `${topbar()}<div class="page">
@@ -1034,15 +1034,15 @@ function rcTopicPicker(chap){
   return `${rcHead([["Home","/"],["Recall","/recall"],[s?esc(s.name):"Subject","/recall"+(s?"/"+slugFor(s):"")],[c.name]],"",
     `Choose what to test yourself on in ${esc(c.name)}. ${b.all.length} cards in the chapter.`)}
     <div class="section"><div class="list">
-      ${b.topics.map(g=>`<div class="item rcrow">
+      ${b.topics.map(g=>`<div class="item rcrow" data-rcstart="${c.id}:${g.i}">
         <div class="body"><div class="t">${esc(g.label)}</div>
           <div class="s"><span class="chip">${g.cards.length} cards</span>${topicState?`<span class="chip">${TSTATES[topicState[g.i]]||"Not started"}</span>`:""}</div></div>
         <button class="btn sm" data-rcstart="${c.id}:${g.i}">Test</button></div>`).join("")}
-      ${thin?`<div class="item rcrow">
+      ${thin?`<div class="item rcrow" data-rcstart="${c.id}:all">
         <div class="body"><div class="t">Whole chapter</div>
           <div class="s"><span class="chip">${b.all.length} cards</span><span class="chip">the cards here do not split cleanly by topic</span></div></div>
         <button class="btn sm" data-rcstart="${c.id}:all">Test</button></div>`:""}
-      ${(!thin&&b.rest.length)?`<div class="item rcrow">
+      ${(!thin&&b.rest.length)?`<div class="item rcrow" data-rcstart="${c.id}:rest">
         <div class="body"><div class="t">Rest of chapter</div>
           <div class="s"><span class="chip">${b.rest.length} cards</span><span class="chip">the ones that fit no single topic</span></div></div>
         <button class="btn ghost sm" data-rcstart="${c.id}:rest">Test</button></div>`:""}
@@ -1135,7 +1135,7 @@ function pageVideos(){
     <p class="lede">${total} lectures, ${watched} marked watched. One teacher per subject, with a second link where a better or Assamese version exists.</p>
     ${subs.map(({s,list})=>`<div class="section"><div class="section-head"><h2>${esc(s.name)} <span class="tiny">Class ${s.cls}</span></h2>
       <span class="tiny">${list.filter(c=>ticked(c,"watch")).length}/${list.length}</span></div>
-      <div class="list">${list.map(c=>`<div class="vid">
+      <div class="list">${list.map(c=>`<div class="vid" data-go="#/subjects/${slugFor(s)}/${c.id}/watch">
         <div class="thumb">${icon("play")}</div>
         <div class="body"><div class="t"><a href="#/subjects/${slugFor(s)}/${c.id}/watch">${esc(c.name)}</a></div>
           <div class="s"><span class="chip">${c.min?Math.round(c.min)+" min":"—"}</span>${c.alt?`<span class="chip">+ swap</span>`:""}${ticked(c,"watch")?`<span class="chip ok">Watched</span>`:""}</div></div>
@@ -1173,7 +1173,7 @@ function pagePractice(){
       const rows=s.chapters.filter(c=>!c.skipped&&hasQuestions(c));
       if(!rows.length) return "";
       return `<div class="section"><div class="section-head"><h2>${esc(s.name)} <span class="tiny">Class ${s.cls}</span></h2></div>
-        <div class="list">${rows.map(c=>`<div class="item"><div class="body">
+        <div class="list">${rows.map(c=>`<div class="item" data-go="#/subjects/${slugFor(s)}/${c.id}/practice"><div class="body">
           <div class="t"><a href="#/subjects/${slugFor(s)}/${c.id}/practice">${c.n}. ${esc(c.name)}</a></div>
           <div class="s"><span class="chip">${(MCQ[c.id]||[]).length} MCQs</span>${NUM.some(n=>n.chap===c.id)?`<span class="chip">Numericals</span>`:""}</div></div>
           <button class="btn ghost sm" data-quiz="${c.id}">Start</button></div>`).join("")}</div></div>`;
@@ -1726,6 +1726,23 @@ function render(){
 }
 
 /* ---------- events ---------- */
+/* whole-row hit areas: one pattern for every list */
+const ROWCTL="a,button,input,select,textarea,label";
+document.addEventListener("pointerdown",e=>{
+  const r=e.target.closest("[data-go],a.item.rcrow");
+  if(r&&!e.target.closest("button,input,select,textarea")) r.classList.add("pressed");
+},{passive:true});
+const clearPressed=()=>{ const p=document.querySelectorAll(".pressed"); for(const x of p) x.classList.remove("pressed"); };
+document.addEventListener("pointerup",clearPressed,{passive:true});
+document.addEventListener("pointercancel",clearPressed,{passive:true});
+document.addEventListener("click",e=>{
+  const row=e.target.closest("[data-go]");
+  if(!row) return;
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  if(e.target.closest(ROWCTL)) return;
+  const go=row.dataset.go; if(go) location.hash=go;
+});
+
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-mkscope],[data-mkcount],[data-mkmode],[data-mkstart],[data-mkpick],[data-mkgoto],[data-mkmark],[data-mksubmit],[data-mkreset],[data-clearmistake],[data-reveal],[data-grade],[data-rcprev],[data-rcnext],[data-rcstart],[data-rcfinish],[data-rcagain],[data-tstat],[data-tick],[data-chapwatch],[data-quiz],[data-num],[data-mock],[data-close],[data-opt],[data-mopt],[data-bookmark],[data-state],[data-deltask],#startT,#stopT,#copyKey,#linkKey,#logPaper,#addTask,#exportData");
   if(!t) return;
@@ -1804,12 +1821,38 @@ document.addEventListener("input",e=>{
 });
 window.addEventListener("hashchange",()=>{ render(); window.scrollTo(0,0); });
 window.addEventListener("load",()=>{ if(window.UI) UI.typeset(document); });
-window.addEventListener("resize",()=>{ /* nav swaps at the breakpoint */ clearTimeout(window._rz); window._rz=setTimeout(render,200); });
+/* resize must not re-render: on a phone the address bar collapsing fires it while scrolling,
+   and a full re-render mid-scroll blanks the page. Only a real breakpoint flip needs new markup. */
+const layoutMode=()=>window.matchMedia("(min-width:820px)").matches?"desk":"mob";
+let lastLayoutMode=layoutMode();
+window.addEventListener("resize",()=>{
+  clearTimeout(window._rz);
+  window._rz=setTimeout(()=>{ const m=layoutMode(); if(m===lastLayoutMode) return; lastLayoutMode=m; render(); },200);
+});
+
+/* ---------- crash log: bounded, survives the reload ---------- */
+const CRASH_KEY="lockin.crashlog";
+function logCrash(kind,msg,stack,extra){
+  try{
+    const log=JSON.parse(store(CRASH_KEY)||"[]");
+    log.push({t:new Date().toISOString(),kind,msg:String(msg==null?"":msg).slice(0,300),stack:String(stack||"").slice(0,900),route:location.hash||"#/",extra:extra||null});
+    while(log.length>8) log.shift();
+    localStorage.setItem(CRASH_KEY,JSON.stringify(log));
+  }catch(e){}
+}
+window.addEventListener("error",e=>{ if(e&&e.message) logCrash("error",e.message,e.error&&e.error.stack); });
+window.addEventListener("unhandledrejection",e=>{ const r=e&&e.reason; logCrash("rejection",(r&&r.message)||String(r||""),r&&r.stack); });
 
 /* ---------- boot ---------- */
 (function boot(){
   try{
     if(!S.key){ S.key=newKey(); store(LS,JSON.stringify(S)); }
+    try{
+      const prev=JSON.parse(store("lockin.session")||"null");
+      if(prev&&prev.start) logCrash("session","previous session ended without unload",null,prev);
+      localStorage.setItem("lockin.session",JSON.stringify({start:Date.now(),route:location.hash||"#/"}));
+      window.addEventListener("pagehide",()=>{ try{ localStorage.removeItem("lockin.session"); }catch(e){} });
+    }catch(e){}
     if(S.timer&&S.timer.on) timerState=S.timer;
     if(!location.hash) location.replace("#/");
     render();
