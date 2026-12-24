@@ -1,0 +1,15 @@
+node_modules/
+.vercel/
+.vercelignore
+*.bak
+app.pre-recall.js
+app.pre-perf.js
+data.js.pre-videos
+test-recall.js
+inspect-topics.js
+coverage.js
+bench-recall.js
+package.json
+package-lock.json
+deploy.sh
+.DS_Store

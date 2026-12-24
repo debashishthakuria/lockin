@@ -1,0 +1,505 @@
+{
+  "x12p1": [
+    "Electric charge, Coulomb's law and superposition",
+    "Continuous charge distribution and the electric field",
+    "Electric field lines and the electric dipole",
+    "Torque on a dipole and electric flux",
+    "Gauss's law and its applications"
+  ],
+  "x12p2": [
+    "Electric potential and potential difference",
+    "Potential due to a point charge, a dipole and a system of charges",
+    "Equipotential surfaces and potential energy of a system",
+    "Conductors, dielectrics and polarisation",
+    "Capacitors and combination of capacitors",
+    "Energy stored in a capacitor and effect of the dielectric"
+  ],
+  "x12p3": [
+    "Electric current and drift velocity",
+    "Ohm's law, resistivity and V-I characteristics",
+    "Temperature dependence of resistance and colour code",
+    "Combination of resistors and cells",
+    "Kirchhoff's laws, Wheatstone bridge and metre bridge",
+    "Potentiometer and measurement of emf"
+  ],
+  "x12p4": [
+    "Biot-Savart law and the field of a straight wire",
+    "Force on a moving charge and circular motion",
+    "Force on a current-carrying conductor",
+    "Ampere's circuital law and the solenoid",
+    "Moving coil galvanometer and conversion to ammeter and voltmeter"
+  ],
+  "x12p5": [
+    "Bar magnet and magnetic field lines",
+    "Magnetic dipole moment and torque on a magnet",
+    "Earth's magnetism",
+    "Magnetisation and magnetic intensity",
+    "Magnetic properties of materials"
+  ],
+  "x12p6": [
+    "Magnetic flux and Faraday's laws",
+    "Lenz's law and conservation of energy",
+    "Motional emf",
+    "Eddy currents",
+    "Self and mutual inductance",
+    "AC generator"
+  ],
+  "x12p7": [
+    "AC voltage applied to a resistor",
+    "AC through an inductor and a capacitor with phasors",
+    "Series LCR circuit and resonance",
+    "Power in AC circuits and power factor",
+    "Transformer"
+  ],
+  "x12p8": [
+    "Displacement current",
+    "Maxwell's equations and electromagnetic waves",
+    "Nature and speed of electromagnetic waves",
+    "Electromagnetic spectrum"
+  ],
+  "x12p9": [
+    "Reflection and spherical mirrors",
+    "Refraction and total internal reflection",
+    "Refraction at spherical surfaces and lenses",
+    "Lens maker's formula, magnification and power",
+    "Prism and dispersion",
+    "Optical instruments: microscope and telescope"
+  ],
+  "x12p10": [
+    "Huygens principle and reflection and refraction of waves",
+    "Coherent sources, interference and Young's double slit experiment",
+    "Diffraction at a single slit",
+    "Polarisation and Brewster's law"
+  ],
+  "x12p11": [
+    "Electron emission and the photoelectric effect",
+    "Einstein's photoelectric equation and stopping potential",
+    "Photons and their properties",
+    "de Broglie wavelength and the Davisson-Germer experiment"
+  ],
+  "x12p12": [
+    "Rutherford's alpha-scattering experiment",
+    "Bohr's model of the hydrogen atom",
+    "Energy levels and line spectra",
+    "de Broglie's explanation of Bohr's second postulate"
+  ],
+  "x12p13": [
+    "Composition and size of the nucleus",
+    "Mass defect and binding energy",
+    "Nuclear force and nuclear stability",
+    "Radioactivity and the decay law",
+    "Nuclear fission and fusion"
+  ],
+  "x12p14": [
+    "Classification of solids and band theory",
+    "Intrinsic and extrinsic semiconductors",
+    "p-n junction and the diode",
+    "Diode as rectifier and special purpose diodes",
+    "Logic gates"
+  ],
+  "x12c1": [
+    "Types of solutions and ways of expressing concentration",
+    "Solubility of solids and gases, Henry's law",
+    "Raoult's law and ideal and non-ideal solutions",
+    "Relative lowering of vapour pressure",
+    "Elevation of boiling point and depression of freezing point",
+    "Osmotic pressure, van't Hoff factor and abnormal molar mass"
+  ],
+  "x12c2": [
+    "Electrochemical cells and electromotive force",
+    "Nernst equation and equilibrium constant",
+    "Conductance, molar conductivity and Kohlrausch's law",
+    "Electrolysis and Faraday's laws",
+    "Batteries and fuel cells",
+    "Corrosion"
+  ],
+  "x12c3": [
+    "Rate of reaction and rate law",
+    "Order and molecularity of a reaction",
+    "Integrated rate equations for zero and first order",
+    "Half-life and the Arrhenius equation",
+    "Collision theory and effect of temperature and catalyst"
+  ],
+  "x12c4": [
+    "Position, electronic configuration and general properties of transition metals",
+    "Trends in properties of the first row transition metals",
+    "Preparation and reactions of K2Cr2O7 and KMnO4",
+    "Lanthanoids: configuration, contraction and consequences",
+    "Actinoids and comparison with lanthanoids"
+  ],
+  "x12c5": [
+    "Werner's theory and basic terms of coordination compounds",
+    "IUPAC nomenclature and isomerism",
+    "Valence bond theory of bonding",
+    "Crystal field theory, colour and magnetic properties",
+    "Bonding in metal carbonyls and importance of coordination compounds"
+  ],
+  "x12c6": [
+    "Classification, nomenclature and nature of the C-X bond",
+    "Preparation of haloalkanes and haloarenes",
+    "Nucleophilic substitution reactions SN1 and SN2",
+    "Elimination reactions and reaction with metals",
+    "Haloarenes: reactivity and substitution reactions",
+    "Polyhalogen compounds and environmental effects"
+  ],
+  "x12c7": [
+    "Classification, nomenclature and preparation of alcohols",
+    "Properties and reactions of alcohols",
+    "Phenols: preparation and acidic character",
+    "Reactions of phenols: electrophilic substitution, Reimer-Tiemann and Kolbe",
+    "Ethers: preparation and reactions"
+  ],
+  "x12c8": [
+    "Nomenclature and preparation of aldehydes and ketones",
+    "Physical properties and nucleophilic addition reactions",
+    "Oxidation, reduction and named reactions of aldehydes and ketones",
+    "Tests to distinguish aldehydes and ketones and reactions of alpha-hydrogen",
+    "Carboxylic acids: preparation and properties"
+  ],
+  "x12c9": [
+    "Structure, classification and nomenclature of amines",
+    "Preparation of amines",
+    "Physical properties and basic character",
+    "Reactions of amines: acylation, carbylamine and Hinsberg test",
+    "Diazonium salts and their synthetic uses"
+  ],
+  "x12c10": [
+    "Carbohydrates: classification and structure of glucose",
+    "Disaccharides and polysaccharides",
+    "Proteins: amino acids, peptide bond and structure",
+    "Enzymes, vitamins and nucleic acids",
+    "Hormones"
+  ],
+  "x12m1": [
+    "Types of relations: reflexive, symmetric and transitive",
+    "Equivalence relations and equivalence classes",
+    "Types of functions: one-one and onto",
+    "Composition of functions",
+    "Invertible functions"
+  ],
+  "x12m2": [
+    "Definition, domain and range of inverse trigonometric functions",
+    "Principal value branches",
+    "Graphs of inverse trigonometric functions",
+    "Elementary properties of inverse trigonometric functions"
+  ],
+  "x12m3": [
+    "Order and types of matrices",
+    "Matrix addition and multiplication",
+    "Transpose and symmetric matrices",
+    "Elementary operations",
+    "Invertible matrices"
+  ],
+  "x12m4": [
+    "Determinant of a square matrix up to 3x3",
+    "Properties of determinants",
+    "Minors, cofactors and area of a triangle",
+    "Adjoint and inverse of a matrix",
+    "Solving a system of linear equations using the inverse"
+  ],
+  "x12m5": [
+    "Continuity and types of discontinuity",
+    "Differentiability and the chain rule",
+    "Derivatives of inverse trigonometric functions",
+    "Exponential and logarithmic functions and logarithmic differentiation",
+    "Derivatives of implicit and parametric functions",
+    "Second order derivatives"
+  ],
+  "x12m6": [
+    "Rate of change of quantities",
+    "Increasing and decreasing functions",
+    "Maxima and minima: first and second derivative tests",
+    "Maxima and minima word problems"
+  ],
+  "x12m7": [
+    "Integration as the inverse of differentiation and standard integrals",
+    "Integration by substitution",
+    "Integration by partial fractions",
+    "Integration by parts",
+    "Definite integrals and the fundamental theorem",
+    "Properties of definite integrals"
+  ],
+  "x12m8": [
+    "Area under a simple curve along the x-axis",
+    "Area under a curve along the y-axis",
+    "Area bounded by a curve and a line",
+    "Area between two curves"
+  ],
+  "x12m9": [
+    "Order, degree and general and particular solutions",
+    "Formation of a differential equation",
+    "Solution by separation of variables",
+    "Homogeneous differential equations",
+    "Linear differential equations"
+  ],
+  "x12m10": [
+    "Types of vectors and direction cosines and ratios",
+    "Addition of vectors and the section formula",
+    "Scalar product and projection of a vector",
+    "Vector product",
+    "Applications of dot and cross products"
+  ],
+  "x12m11": [
+    "Direction cosines and ratios of a line",
+    "Equation of a line in space in cartesian and vector form",
+    "Angle between two lines",
+    "Shortest distance between two lines"
+  ],
+  "x12m12": [
+    "Terminology: constraints, objective function and optimisation",
+    "Graphical method and the feasible region",
+    "Corner point method for optimal solutions",
+    "Maximisation and minimisation problems"
+  ],
+  "x12m13": [
+    "Conditional probability",
+    "Multiplication theorem and independent events",
+    "Total probability and Bayes' theorem",
+    "Random variables and their probability distribution"
+  ],
+  "x11p2": [
+    "SI base and derived units",
+    "Accuracy, precision and errors in measurement",
+    "Significant figures",
+    "Dimensional analysis and its applications"
+  ],
+  "x11p3": [
+    "Frame of reference, position and displacement",
+    "Instantaneous velocity, speed and acceleration",
+    "Kinematic equations for uniformly accelerated motion",
+    "Velocity-time and position-time graphs",
+    "Relative velocity"
+  ],
+  "x11p4": [
+    "Scalars and vectors and vector addition",
+    "Resolution of vectors and relative velocity in a plane",
+    "Projectile motion",
+    "Uniform circular motion"
+  ],
+  "x11p5": [
+    "Newton's first law and inertia",
+    "Newton's second and third laws and conservation of momentum",
+    "Equilibrium of concurrent forces",
+    "Friction",
+    "Dynamics of circular motion and banking of roads"
+  ],
+  "x11p6": [
+    "Work and the work-energy theorem",
+    "Potential energy and conservative forces",
+    "Conservation of mechanical energy",
+    "Power",
+    "Collisions in one and two dimensions"
+  ],
+  "x11p7": [
+    "Centre of mass and motion of the centre of mass",
+    "Torque, angular momentum and equilibrium of a rigid body",
+    "Moment of inertia and radius of gyration",
+    "Theorems of parallel and perpendicular axes",
+    "Rotational motion about a fixed axis and rolling motion"
+  ],
+  "x11p8": [
+    "Kepler's laws and the universal law of gravitation",
+    "Acceleration due to gravity and its variation",
+    "Gravitational potential and potential energy",
+    "Escape speed and orbital velocity"
+  ],
+  "x11p9": [
+    "Elastic behaviour and the stress-strain curve",
+    "Hooke's law and Young's modulus",
+    "Shear modulus, bulk modulus and Poisson's ratio",
+    "Applications to beams and columns"
+  ],
+  "x11p10": [
+    "Pressure, Pascal's law and variation with depth",
+    "Buoyancy and Archimedes' principle",
+    "Streamline and turbulent flow and the equation of continuity",
+    "Bernoulli's theorem and its applications",
+    "Viscosity and Stokes' law",
+    "Surface tension and capillarity"
+  ],
+  "x11p11": [
+    "Temperature and heat and thermal expansion",
+    "Specific heat capacity and calorimetry",
+    "Change of state and latent heat",
+    "Heat transfer: conduction, convection and radiation",
+    "Newton's law of cooling"
+  ],
+  "x11p12": [
+    "Thermal equilibrium, the zeroth law and heat and work",
+    "First law of thermodynamics",
+    "Specific heats Cp and Cv",
+    "Thermodynamic processes and work done",
+    "Second law, reversible processes and the Carnot engine"
+  ],
+  "x11p13": [
+    "Molecular nature of matter and gas laws",
+    "Kinetic theory of an ideal gas and pressure of a gas",
+    "Kinetic interpretation of temperature and rms speed",
+    "Law of equipartition of energy and specific heats",
+    "Mean free path"
+  ],
+  "x11p14": [
+    "Periodic and oscillatory motion and the definition of SHM",
+    "SHM and uniform circular motion: displacement, velocity and acceleration",
+    "Energy in simple harmonic motion",
+    "The simple pendulum and its time period",
+    "Damped and forced oscillations and resonance"
+  ],
+  "x11p15": [
+    "Transverse and longitudinal waves",
+    "Speed of a travelling wave and speed of sound",
+    "Superposition of waves and reflection",
+    "Standing waves and normal modes in strings and pipes",
+    "Beats",
+    "Doppler effect"
+  ],
+  "x11c1": [
+    "Nature of matter and the laws of chemical combination",
+    "Atomic and molecular masses and the mole concept",
+    "Percentage composition and empirical and molecular formula",
+    "Stoichiometry and limiting reagent"
+  ],
+  "x11c2": [
+    "Discovery of subatomic particles and early atomic models",
+    "Electromagnetic radiation, spectrum and the photoelectric effect",
+    "Bohr's model of the hydrogen atom",
+    "Dual nature of matter, de Broglie and the uncertainty principle",
+    "Quantum numbers and shapes of orbitals",
+    "Aufbau principle, Pauli exclusion principle and Hund's rule"
+  ],
+  "x11c3": [
+    "Genesis of periodic classification and the modern periodic law",
+    "Electronic configuration and position in the periodic table",
+    "Periodic trends in atomic and ionic radii",
+    "Trends in ionisation enthalpy, electron gain enthalpy and electronegativity",
+    "Anomalies and periodic trends in chemical reactivity"
+  ],
+  "x11c4": [
+    "Lewis structures and the octet rule",
+    "Ionic bond and lattice enthalpy",
+    "Covalent bond, VSEPR theory and molecular shapes",
+    "Valence bond theory and hybridisation",
+    "Molecular orbital theory",
+    "Bond parameters and hydrogen bonding"
+  ],
+  "x11c5": [
+    "System, surroundings and state functions",
+    "First law of thermodynamics, internal energy and enthalpy",
+    "Enthalpy changes and Hess's law",
+    "Entropy and the second law",
+    "Gibbs energy and spontaneity"
+  ],
+  "x11c6": [
+    "Equilibrium in physical and chemical processes",
+    "Law of mass action and the equilibrium constant",
+    "Le Chatelier's principle and factors affecting equilibrium",
+    "Ionic equilibrium: acids, bases and pH",
+    "Buffer solutions and solubility product"
+  ],
+  "x11c7": [
+    "Oxidation number and redox reactions",
+    "Types of redox reactions",
+    "Balancing redox reactions",
+    "Redox reactions and electrode processes"
+  ],
+  "x11c8": [
+    "Tetravalence of carbon and shapes of organic molecules",
+    "Structural representation and classification of organic compounds",
+    "IUPAC nomenclature",
+    "Isomerism",
+    "Fission of bonds, nucleophiles, electrophiles and electronic effects",
+    "Purification and qualitative and quantitative analysis"
+  ],
+  "x11c9": [
+    "Classification of hydrocarbons and alkanes",
+    "Alkenes: preparation and properties",
+    "Alkynes: preparation and properties",
+    "Aromatic hydrocarbons and benzene",
+    "Directive influence of substituents and carcinogenicity"
+  ],
+  "x11m1": [
+    "Sets and their representations",
+    "Types of sets and subsets",
+    "Venn diagrams and operations on sets",
+    "Complement of a set and practical problems"
+  ],
+  "x11m2": [
+    "Cartesian product of sets",
+    "Relations: domain, range and codomain",
+    "Functions and their types",
+    "Algebra of real functions"
+  ],
+  "x11m3": [
+    "Angles, degree and radian measure",
+    "Trigonometric functions and their signs",
+    "Trigonometric identities",
+    "Trigonometric equations"
+  ],
+  "x11m4": [
+    "Complex numbers and algebra of complex numbers",
+    "Modulus, conjugate and the Argand plane",
+    "Quadratic equations and their roots",
+    "Nature of roots and the discriminant"
+  ],
+  "x11m5": [
+    "Linear inequalities and algebraic solutions",
+    "Graphical solution in one variable",
+    "Graphical solution in two variables",
+    "System of linear inequalities"
+  ],
+  "x11m6": [
+    "Fundamental principle of counting",
+    "Permutations and their formulae",
+    "Combinations and their formulae",
+    "Applications to arrangements and selections"
+  ],
+  "x11m7": [
+    "Binomial theorem for positive integral indices",
+    "Pascal's triangle and expansion",
+    "General term of a binomial expansion",
+    "Middle term and particular term problems"
+  ],
+  "x11m8": [
+    "Sequences and series and arithmetic progression",
+    "Sum of n terms of an AP",
+    "Geometric progression and its general term",
+    "Sum of n terms of a GP and geometric mean",
+    "Relation between arithmetic and geometric mean"
+  ],
+  "x11m9": [
+    "Slope of a line and angle between two lines",
+    "Various forms of the equation of a line",
+    "General equation and family of lines",
+    "Distance of a point from a line"
+  ],
+  "x11m10": [
+    "Circle and its standard equation",
+    "Parabola and its standard equation",
+    "Ellipse and its standard equation",
+    "Hyperbola and its standard equation"
+  ],
+  "x11m11": [
+    "Coordinate axes and coordinate planes",
+    "Coordinates of a point in space",
+    "Distance between two points",
+    "Section formula"
+  ],
+  "x11m12": [
+    "Intuitive idea of limits and algebra of limits",
+    "Standard limits and limits of trigonometric functions",
+    "Derivatives and their definition",
+    "Rules of differentiation: product, quotient and chain rule"
+  ],
+  "x11m13": [
+    "Range and mean deviation",
+    "Variance",
+    "Standard deviation",
+    "Coefficient of variation and comparison of distributions"
+  ],
+  "x11m14": [
+    "Random experiments and sample space",
+    "Events and their types",
+    "Probability of an event: classical approach",
+    "Probability of complementary and combined events"
+  ]
+}
