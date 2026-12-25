@@ -1501,7 +1501,7 @@ function mockSetup(){
     ${UI.hero({tone:"butter",eyebrow:"Timed papers",big:(S.mocks||[]).length,unit:(S.mocks||[]).length===1?"paper sat":"papers sat",
       title:"Sit a paper, then read the gaps",
       sub:"A timed paper from this app's own bank, with a breakdown at the end. Written questions, not previous-year papers.",
-      actions:`<button class="btn" data-mkstart="1">Start a paper</button><a class="btn ghost" href="#/practice">Practise a chapter instead</a>`,
+      actions:`<a class="btn ghost" href="#/practice">Practise a chapter instead</a>`,
       art:UI.artFor("prims")})}
     <div class="card" style="margin-top:16px">
       <p class="eyebrow">Paper</p>
@@ -1515,8 +1515,8 @@ function mockSetup(){
         <button class="chip ${mkMode==="cee"?"on":""}" data-mkmode="cee">CEE · +4 / −1</button>
         <button class="chip ${mkMode==="board"?"on":""}" data-mkmode="board">Board · 1 mark, nothing deducted</button>
       </div>
-      <div class="row" style="margin-top:20px"><button class="btn" data-mkstart="1">Start paper</button>
-        <span class="tiny">${mkCount} questions · ${mkCount} minutes · ${mkMode==="cee"?"+4 for right, −1 for wrong":"one mark each, nothing deducted"}</span></div>
+      <p class="tiny" style="margin:20px 0 10px">${mkCount} questions · ${mkCount} minutes · ${mkMode==="cee"?"+4 for right, −1 for wrong":"one mark each, nothing deducted"}</p>
+      <button class="btn block tall" data-mkstart="1">Start paper</button>
     </div>
     ${(S.mocks||[]).length?`<div class="section"><div class="section-head"><h2>Past papers</h2></div>
       <div class="list">${(S.mocks||[]).slice().reverse().slice(0,10).map(m=>`<div class="item"><div class="body">

@@ -69,6 +69,7 @@ small{font-size:12.5px}
 .btn.soft{background:var(--accent-2);color:var(--accent-ink)}
 .btn.sm{padding:7px 12px;font-size:13px;border-radius:9px}
 .btn.block{width:100%}
+.btn.tall{min-height:52px;font-size:15px;padding:14px 18px;letter-spacing:-.01em}
 
 /* progress */
 .bar{height:6px;border-radius:99px;background:var(--line-2);overflow:hidden}
