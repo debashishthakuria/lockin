@@ -392,6 +392,14 @@ function tstatEl(c,i){
   return `<button class="tstat" data-tstat="${c.id}:${i}" data-v="${v}" aria-label="Topic status: ${TSTATES[v]}. Tap to change">
     <span class="dots">${[0,1,2,3].map(n=>`<i class="dot ${n<=v&&v>0?"f":""}"></i>`).join("")}</span>${TSTATES[v]}</button>`;
 }
+/* a class divider: hairline with a label for each side, only when both sides exist */
+function classBar(above,below){
+  if(!above||!below) return "";
+  return `<div class="classbar" role="separator" aria-label="${esc(above)} above, ${esc(below)} below">
+    <span class="cb-side">${esc(above)}</span><span class="cb-line"></span><span class="cb-side cb-down">${esc(below)}</span>
+  </div>`;
+}
+function classLabel(cls,n,what){ return `Class ${cls} · ${n} ${what}`; }
 function subjCard(s){
   if(s.pending) return `<a class="subj-card" href="#/subjects/${slugFor(s)}">
     <div class="ring" style="--p:0"><b>—</b></div>
@@ -441,7 +449,12 @@ function pageSubjects(){
     <p class="eyebrow">Subjects</p>
     <h1 style="margin:6px 0 8px">Your subjects</h1>
     <p class="lede">Physics, Chemistry and Mathematics, Class 12 and Class 11. Each subject opens into its chapters, and each chapter is its own room.</p>
-    <div class="section"><div class="grid g2">${SUBJECTS.map(s=>subjCard(s)).join("")}</div></div>
+    <div class="section"><div class="grid g2">${(()=>{
+      const twelve=SUBJECTS.filter(s=>s.cls===12), eleven=SUBJECTS.filter(s=>s.cls!==12);
+      return twelve.map(subjCard).join("")
+        + classBar(twelve.length?classLabel(12,twelve.length,"subjects"):"", eleven.length?classLabel(11,eleven.length,"subjects"):"")
+        + eleven.map(subjCard).join("");
+    })()}</div></div>
     <p class="tiny" style="margin-top:14px">English, Alternative English and Computer Science now carry the board's chapter lists, with the paper's units and the prescribed books on each subject page. Their question banks come after the PCM ones.</p>
   </div>`;
 }
@@ -457,7 +470,7 @@ function pageSubject(sl){
     <p class="tiny">I will not put chapter names here that I cannot point to in the AHSEC syllabus, because a wrong chapter list is worse than none.</p></div>
     <div class="section"><a class="btn ghost" href="#/subjects">Back to subjects</a></div></div>`;
   let lastGroup=null;
-  const rows=s.chapters.map(c=>{
+  const rowArr=s.chapters.map(c=>{
     const ghead=(c.group&&c.group!==lastGroup)?`<div class="ghead">${esc(c.group)}</div>`:"";
     if(c.group) lastGroup=c.group;
     if(c.skipped) return `<div class="item"><div class="body"><div class="t" style="color:var(--faint)">${c.n}. ${esc(c.name)}</div>
@@ -478,6 +491,17 @@ function pageSubject(sl){
       </div>
       ${c.topics?arc(topicProgress(c).pct):tickEl(c.id+":watch",ticked(c,"watch"),"Mark watched")}
     </div>`;
+  });
+  const clsOf=c=>(c.cls||s.cls)===12?12:11;
+  const byClass={};
+  for(const c of s.chapters){ (byClass[clsOf(c)]=byClass[clsOf(c)]||[]).push(c); }
+  const twoClasses=!!(byClass[12]&&byClass[11]);
+  const rows=rowArr.map((html,i)=>{
+    const c=s.chapters[i], prev=s.chapters[i-1];
+    const bar=(twoClasses&&clsOf(c)===11&&prev&&clsOf(prev)===12)
+      ? classBar(classLabel(12,byClass[12].length,"chapters"),classLabel(11,byClass[11].length,"chapters"))
+      : "";
+    return bar+html;
   }).join("");
   return `${topbar()}<div class="page theme-${UI.toneFor(s.id)}">
     ${crumb([["Home","/"],["Subjects","/subjects"],[s.name]])}

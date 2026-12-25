@@ -340,6 +340,11 @@ h3{font-size:16px;font-weight:600;letter-spacing:-.015em}
 .theme-peach{--accent:#8A4318;--accent-soft:#FBEADF;--chip-bg:#FBEADF;--hover-tint:#FCF1E9;--ring-track:#F2DFD2}
 .theme-mint{--accent:#2F6B4F}
 .theme-mint{--accent:#2F6B4F;--accent-soft:#E6F2EB;--chip-bg:#E6F2EB;--hover-tint:#EDF5F0;--ring-track:#DCEBE2}
+/* class divider: a hairline with a quiet label for each side */
+.classbar{display:flex;align-items:center;gap:12px;margin:20px 2px 14px;grid-column:1/-1}
+.classbar .cb-line{flex:1;height:1px;background:var(--line)}
+.classbar .cb-side{font-size:10.5px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.classbar .cb-down{text-align:right}
 .chip{background:var(--chip-bg,var(--surface-2))}
 .chip.ok{background:var(--accent-soft,#EDF3EE);border-color:transparent;color:var(--accent)}
 .ring{background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--ring-track,var(--line-2)) 0)}
