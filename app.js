@@ -288,7 +288,7 @@ function pageHome(){
       eyebrow:new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"}),
       big:b, unit:"days",
       title:"to your first board paper",
-      sub:`${c} days to CEE, and ${hoursLeft} hours of lecture left across ${q.length} chapters.`,
+      sub:`First paper Chemistry, 16 March, 1:30 PM. ${c} days to CEE, ${hoursLeft} hours of lecture left across ${q.length} chapters.`,
       actions:`${last?`<a class="btn" href="#/subjects/${slugFor(last.sub)}/${last.id}">Resume ${esc(last.name)}</a>`:`<a class="btn" href="#/subjects">Pick a subject</a>`}<a class="btn ghost" href="#/planner">Today's block</a>`,
       art:UI.artFor("potato")
     })}

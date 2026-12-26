@@ -100,6 +100,6 @@ const SUBJECTS = [
 
 
 const EXAMS = {
-  boards:{label:"Boards", date:"2027-03-16T10:00:00+05:30", note:"HS 2nd year papers begin"},
+  boards:{label:"Boards", date:"2027-03-16T13:30:00+05:30", note:"HS 2nd year papers begin, 1:30-4:30 PM afternoon slot"},
   cee:{label:"CEE 2027", date:"2027-04-25T11:00:00+05:30", note:"11:00–14:00, 120 questions, +4/−1"}
 };
