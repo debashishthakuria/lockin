@@ -516,7 +516,7 @@ function pageSubject(sl){
       big:st.done, unit:`of ${st.total} chapters`,
       title:s.name,
       sub:subjectIntro(s),
-      actions:`<a class="btn" href="#/subjects/${sl}/${(s.chapters.find(c=>!chapterDone(c))||s.chapters[0]).id}">${st.done?"Next chapter":"Start chapter 1"}</a><a class="btn ghost" href="#/videos">Lectures</a>`,
+      actions:`<a class="btn" href="#/subjects/${sl}/${(s.chapters.find(c=>!chapterDone(c))||s.chapters[0]).id}">${st.done?"Next chapter":"Start chapter 1"}</a>${s.chapters.some(c=>c.v)?`<a class="btn ghost" href="#/videos">Lectures</a>`:`<a class="btn ghost" href="#/subjects/${sl}/${(s.chapters.find(c=>!chapterDone(c))||s.chapters[0]).id}/practice">Practice instead</a>`}`,
       art:UI.artFor(s.id)
     })}
     <div class="tiles" style="margin-top:20px">
