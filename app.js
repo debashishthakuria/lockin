@@ -73,7 +73,12 @@ function dayKey(ts){ const d=new Date(ts); d.setHours(d.getHours()-DAY_START); r
 function daysTo(iso){ return Math.max(0,Math.ceil((new Date(iso)-Date.now())/86400000)); }
 function hasQuestions(c){ return !!((MCQ[c.id]&&MCQ[c.id].length)||NUM.some(n=>n.chap===c.id)); }
 function ticked(c,k){ if(k==="watch"&&c.topics&&c.topics.length) return c.topics.every((t,i)=>!!S.ticks[c.id+":topic:"+i]); return !!S.ticks[c.id+":"+k]; }
-function chapterDone(c){ return !c.skipped&&ticked(c,"watch")&&ticked(c,"quiz")&&ticked(c,"num"); }
+function chapterDone(c){
+  if(c.skipped) return false;
+  const needQuiz=!!((MCQ[c.id]||[]).length), needNum=NUM.some(n=>n.chap===c.id);
+  const okWatch=ticked(c,"watch"), okQuiz=!needQuiz||ticked(c,"quiz"), okNum=!needNum||ticked(c,"num");
+  return okWatch&&okQuiz&&okNum;
+}
 function setChapterWatch(c,v){ if(c.topics&&c.topics.length){ c.topics.forEach((t,i)=>{S.ticks[c.id+":topic:"+i]=v;}); } S.ticks[c.id+":watch"]=v; save(); }
 function subjStats(s){
   const live=s.chapters.filter(c=>!c.skipped);
@@ -455,7 +460,7 @@ function pageSubjects(){
         + classBar(twelve.length?classLabel(12,twelve.length,"subjects"):"", eleven.length?classLabel(11,eleven.length,"subjects"):"")
         + eleven.map(subjCard).join("");
     })()}</div></div>
-    <p class="tiny" style="margin-top:14px">English, Alternative English and Computer Science now carry the board's chapter lists, with the paper's units and the prescribed books on each subject page. Their question banks come after the PCM ones.</p>
+    <p class="tiny" style="margin-top:14px">Computer Science is in, Class 12: the five syllabus units written out with runnable standard C++ and practice, plus four chapters past the syllabus on modern C++, OOP in depth and data structures. English and Alternative English chapter lists are prepared and come after this.</p>
   </div>`;
 }
 function pageSubject(sl){
@@ -544,7 +549,7 @@ function subjectIntro(s){
     "xi-eng":"Ten text pieces across Hornbill and Snapshots, with reading, writing, grammar and literature sections. The base for the Class 12 paper.",
     "xii-ait":"Eleven pieces on the Alternative English list. Fewer texts than English, so each one carries more marks; poetry and the novel do most of the work.",
     "xi-ait":"Twelve pieces on the Alternative English list for Class 11, split across the two prescribed books.",
-    "xii-cs":"Five theory units plus a 30-mark practical: C++, data structures, SQL, Boolean algebra and networking. The board's 2022 syllabus is the one in force, because the 2026-27 index does not list this subject.",
+    "xii-cs":"Five theory units and a 30-mark practical: C++, data structures, SQL, Boolean algebra and networking, all written here with runnable standard C++ rather than Turbo. Chapters 6 to 9 go past the syllabus into modern C++, OOP in depth and data structures, for the B.Tech you are aiming at. The board's 2022 syllabus is the one in force, because the 2026-27 index does not list this subject.",
     "xi-cs":"Four theory units plus the practical: computer fundamentals, programming in C++, data structures and Boolean logic."
   };
   return map[s.id]||"Chapters follow the AHSEC syllabus for this subject.";
@@ -587,7 +592,7 @@ function tabOverview(c,s){
     <div class="card tonecard">
       <p class="eyebrow">Status</p>
       <div class="row" style="margin-top:10px;gap:18px">
-        <div><div class="tiny">Lecture</div><b>${ticked(c,"watch")?"Watched":"Not yet"}</b></div>
+        <div><div class="tiny">${c.v?"Lecture":(c.topics?"Topics":"Lecture")}</div><b>${ticked(c,"watch")?(c.v?"Watched":"Mastered"):"Not yet"}</b></div>
         <div><div class="tiny">Practice</div><b>${ticked(c,"quiz")?"Done":"Not yet"}</b></div>
         <div><div class="tiny">Numericals</div><b>${ticked(c,"num")?"Done":"Not yet"}</b></div>
       </div>
@@ -753,6 +758,9 @@ function tabLearn(c,s){
         : `<div class="dstep"><span class="dn">${i+1}</span><div class="dbody"><div class="dmath" data-texd="${esc(d.m)}"></div>${d.w?`<p class="dwhy">${esc(d.w)}</p>`:""}</div></div>`).join("")}</div>`:""}
       ${(sec.rxn||[]).length?`<div class="rxnblock">${sec.rxn.map(r=>`<div class="formula">${esc(r)}</div>`).join("")}</div>`:""}
       ${(sec.f||[]).length?sec.f.map(x=>`<div class="formula">${esc(x)}</div>`).join(""):""}
+      ${(sec.code||[]).length?sec.code.map(cb=>typeof cb==="string"
+        ? `<pre class="code"><code>${esc(cb)}</code></pre>`
+        : `<div class="codeblock">${cb.t?`<div class="codehead"><span>${esc(cb.t)}</span>${cb.r?`<span class="run">${esc(cb.r)}</span>`:""}</div>`:""}<pre class="code"><code>${esc(cb.c||"")}</code></pre></div>`).join(""):""}
       ${sec.ex?`<div class="example"><p class="eyebrow">Worked example</p><p class="exq">${esc(sec.ex.q)}</p>
         <ol class="exsteps">${(sec.ex.steps||[]).map(st=>`<li>${esc(st)}</li>`).join("")}</ol>
         <p class="exans">Answer: ${esc(sec.ex.ans)}</p></div>`:""}
