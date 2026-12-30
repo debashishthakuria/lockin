@@ -536,13 +536,13 @@ function pagePractical(sl,tab){
       <p><b>Read this first.</b> Your record is written in Turbo C++ style, because that is what your teacher sees: iostream.h, conio.h, void main, clrscr, getch. Every program below shows that version exactly as it belongs in your file, and beside it the same program in standard C++ that you can actually run: g++ in VS Code, no Turbo headers, nothing that needs DOS.</p>
       <p>The output quoted under each program is the real one from the record. In the input-driven programs a keyboard run echoes your typing as well, which is why your file shows the values inside the prompts and a terminal run does not.</p>
     </div></div>
-    ${P.programs.map(p=>`<div class="card" style="margin-top:14px">
-      <div class="between"><p class="eyebrow">Program ${p.n}</p><span class="tiny">${esc(p.short)}</span></div>
-      <p style="margin:6px 0 10px">${esc(p.task)}</p>
+    ${P.programs.map(p=>`<details class="card progcard" style="margin-top:12px">
+      <summary><span class="pnum">${p.n}</span><span class="ptitle">${esc(p.short)}</span><span class="pchev">${icon("chev")}</span></summary>
+      <p style="margin:10px 0 10px">${esc(p.task)}</p>
       <div class="codeblock"><div class="codehead"><span>record.cpp · Turbo C++, as your file has it</span></div><pre class="code"><code>${esc(p.turbo)}</code></pre></div>
       <div class="codeblock"><div class="codehead"><span>modern.cpp · standard C++</span><span class="run">g++ -std=c++17 modern.cpp -o modern && ./modern</span></div><pre class="code"><code>${esc(p.modern)}</code></pre></div>
       ${p.record_out?`<p class="tiny" style="margin:10px 0 4px">Output, as your record shows it</p><pre class="code"><code>${esc(p.record_out)}</code></pre>`:""}
-    </div>`).join("")}`;
+    </details>`).join("")}`;
 
   const vivaTab=`
     <div class="section"><p class="tiny" style="margin:0 0 12px">These are the questions a lab examiner actually asks: what a primary key is, why a virtual destructor, what ios::app does. Answer in one or two sentences and stop; a long answer invites the next question.</p>
