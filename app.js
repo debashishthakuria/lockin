@@ -463,6 +463,93 @@ function pageSubjects(){
     <p class="tiny" style="margin-top:14px">Computer Science is in, Class 12: the five syllabus units written out with runnable standard C++ and practice, plus four chapters past the syllabus on modern C++, OOP in depth and data structures. English and Alternative English chapter lists are prepared and come after this.</p>
   </div>`;
 }
+/* ---------- computer science practical ---------- */
+function practicalCard(s){
+  if(s.id!=="xii-cs"||typeof PRACTICAL==="undefined") return "";
+  const total=PRACTICAL.programs.length+PRACTICAL.sql_items.length;
+  return `<div class="section"><a class="card recall-entry" href="#/subjects/${slugFor(s)}/practical" data-go="#/subjects/${slugFor(s)}/practical">
+    <span class="re-icon">${icon("bolt")}</span>
+    <span class="re-body"><b>Practical and viva</b><span class="tiny">${total} record items, the fifteen programs in both dialects, and ${PRACTICAL.viva.reduce((a,g)=>a+g.q.length,0)} viva questions with answers</span></span>
+    <span class="re-go">${icon("chev")}</span></a></div>`;
+}
+function sqlTable(cols,rows){
+  return `<div class="sqltable"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function pagePractical(sl){
+  const s=subjectBySlug(sl);
+  if(!s||s.id!=="xii-cs") return pageNotFound();
+  if(typeof PRACTICAL==="undefined") return pageNotFound();
+  const P=PRACTICAL;
+  const totalMarks=P.marks.reduce((a,m)=>a+m[1],0);
+  const vivaCount=P.viva.reduce((a,g)=>a+g.q.length,0);
+  return `${topbar()}<div class="page theme-${UI.toneFor(s.id)}">
+    ${crumb([["Home","/"],["Subjects","/subjects"],[s.name,`/subjects/${sl}`],["Practical"]])}
+    <p class="eyebrow">Computer Science · practical</p>
+    <h1 style="margin:6px 0 8px">Practical and viva</h1>
+    <p class="lede">The lab paper is 30 marks and it is marked on what you do in front of the examiner, not on what you can write. This page holds the thirty record items, every program in both dialects, and the questions the viva actually asks.</p>
+
+    <div class="tiles" style="margin-top:18px">
+      ${P.marks.map(m=>`<div class="tile"><div class="n">${m[1]}</div><div class="l">${esc(m[0])}</div></div>`).join("")}
+      <div class="tile"><div class="n">${totalMarks}</div><div class="l">Marks in all</div></div>
+    </div>
+
+    <div class="section"><div class="card">
+      <p class="eyebrow">What the 30 marks are</p>
+      <div class="prose" style="margin-top:8px">
+        <p>Programming in C++ is 10 marks: one or two programs written and run in front of the examiner. SQL commands are 3 marks, usually three or four statements on the tables you already have. The project is 6, the practical file is 6, and the viva is 5. The board's practical window this year is ${esc(P.window)}.</p>
+        <p>The file is 6 marks of the 30 and it is the easiest 6 to lose, because it is checked for thirty completed items, written up and signed. Your record is written by hand and it is yours; what is here is the rehearsal, not a replacement for it.</p>
+      </div>
+    </div></div>
+
+    <div class="section"><div class="section-head"><h2>The SQL half</h2><span class="tiny">${P.sql_items.length} queries</span></div>
+      <div class="card"><p class="eyebrow">The three tables</p>
+        <div class="codeblock"><div class="codehead"><span>create_tables.sql</span><span class="run">run in MySQL or Oracle</span></div><pre class="code"><code>${esc(P.sql_schema)}</code></pre></div>
+        <p class="tiny" style="margin:10px 0 0">Your sheet's Employee table has no Job column, but two of its queries ask about jobs. The Job column here is the smallest change that makes those two answerable, and it is the one thing on this page that is not in your sheet exactly as written. If your teacher wants the attributes untouched, answer Q4 with the manager count from Department and Q6 from Mngrno.</p>
+        <div class="codeblock" style="margin-top:14px"><div class="codehead"><span>insert_rows.sql</span><span class="run">eight employees, five departments, five locations</span></div><pre class="code"><code>${esc(P.sql_inserts)}</code></pre></div>
+        <p class="tiny" style="margin:10px 0 0">These rows are a worked example, not a copy of your file. They are chosen so that every one of the fifteen queries returns something worth looking at.</p>
+      </div>
+      ${P.sql_items.map(it=>`<div class="card" style="margin-top:14px">
+        <p class="eyebrow">Q${it.n}</p>
+        <p style="margin:6px 0 10px">${esc(it.q)}</p>
+        <div class="codeblock"><div class="codehead"><span>MySQL</span></div><pre class="code"><code>${esc(it.sql)}</code></pre></div>
+        ${it.kind==="select"?`<p class="tiny" style="margin:10px 0 4px">Expected output</p>${sqlTable(it.cols,it.rows)}`:""}
+        ${it.kind==="update"?`<p class="tiny" style="margin:10px 0 4px">${it.affected} row changed. Checking it:</p>
+          <div class="codeblock"><div class="codehead"><span>verify.sql</span></div><pre class="code"><code>${esc(it.verify)}</code></pre></div>${sqlTable(it.cols,it.rows)}`:""}
+        ${it.kind==="alter"?`<p class="tiny" style="margin:10px 0 0">${esc(it.note)}</p>`:""}
+      </div>`).join("")}
+    </div>
+
+    <div class="section"><div class="section-head"><h2>The fifteen programs</h2><span class="tiny">both dialects, side by side</span></div>
+      <div class="card soft"><div class="prose">
+        <p><b>Read this first.</b> Your record is written in Turbo C++ style, because that is what your teacher sees: iostream.h, conio.h, void main, clrscr, getch. Every program below shows that version exactly as it belongs in your file, and beside it the same program in standard C++ that you can actually run: g++ in VS Code, no Turbo headers, nothing that needs DOS.</p>
+        <p>The outputs quoted under each program are the real ones from the record. The input-driven programs print what the program prints; when you type at a keyboard the console echoes your typing too, which is why your file shows the values in the middle of a prompt and a terminal run does not.</p>
+      </div></div>
+      ${P.programs.map(p=>`<div class="card" style="margin-top:14px">
+        <div class="between"><p class="eyebrow">Program ${p.n}</p><span class="tiny">${esc(p.short)}</span></div>
+        <p style="margin:6px 0 10px">${esc(p.task)}</p>
+        <div class="codeblock"><div class="codehead"><span>record.cpp · Turbo C++, as your file has it</span></div><pre class="code"><code>${esc(p.turbo)}</code></pre></div>
+        <div class="codeblock"><div class="codehead"><span>modern.cpp · standard C++, runs in VS Code</span><span class="run">g++ -std=c++17 modern.cpp -o modern && ./modern</span></div><pre class="code"><code>${esc(p.modern)}</code></pre></div>
+        ${p.record_out?`<p class="tiny" style="margin:10px 0 4px">Output, as your record shows it</p><pre class="code"><code>${esc(p.record_out)}</code></pre>`:""}
+      </div>`).join("")}
+    </div>
+
+    <div class="section"><div class="section-head"><h2>The viva</h2><span class="tiny">${vivaCount} questions</span></div>
+      <p class="tiny" style="margin:-4px 0 12px">These are the questions a lab examiner actually asks: what a primary key is, why a virtual destructor, what ios::app does. Answer in one or two sentences and stop; a long answer invites the next question.</p>
+      ${P.viva.map(g=>`<div class="card" style="margin-top:14px">
+        <p class="eyebrow">${esc(g.g)}</p>
+        ${g.q.map(qa=>`<details class="qa"><summary>${esc(qa[0])}</summary><p>${esc(qa[1])}</p></details>`).join("")}
+      </div>`).join("")}
+    </div>
+
+    <div class="section"><div class="card soft"><p class="eyebrow">What this page is not</p>
+      <div class="prose" style="margin-top:8px">
+        <p>It is not your record and it will not be accepted as one. The file you submit is hand-written, signed and yours. This is the rehearsal: the same thirty items, the same programs in the dialect you will run them, and the viva answers you can say out loud.</p>
+        <p>The SQL results were computed against the rows above, so the expected output on this page is the output those rows give. In the lab the examiner will use your rows, and the shape of the answer is what matters.</p>
+      </div>
+    </div></div>
+  </div>`;
+}
 function pageSubject(sl){
   const s=subjectBySlug(sl);
   if(!s) return pageNotFound();
@@ -532,6 +619,7 @@ function pageSubject(sl){
         ${s.note?`<div class="callout" style="margin-top:14px">${esc(s.note)}</div>`:""}
         ${s.source?`<div class="tiny" style="margin-top:12px">Source: ${esc(s.source.pdf)}${s.source.session?" · "+esc(s.source.session):""}</div>`:""}
       </div></div>`:""}
+    ${practicalCard(s)}
     <div class="section"><div class="section-head"><h2>Chapters</h2><span class="tiny">Tap a chapter to open it</span></div>
       <div class="list">${rows}</div></div>
   </div>`;
@@ -1713,6 +1801,7 @@ function render(){
   else if(a==="learning") body=pageLearning();
   else if(a==="subjects"&&!b) body=pageSubjects();
   else if(a==="subjects"&&b&&!c) body=pageSubject(b);
+  else if(a==="subjects"&&b&&c==="practical") body=pagePractical(b);
   else if(a==="subjects"&&b&&c) body=pageChapter(b,c,d||"overview");
   else if(a==="videos") body=pageVideos();
   else if(a==="practice") body=pagePractice();
