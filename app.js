@@ -44,7 +44,7 @@ async function pull(){
   const id=await docId(); if(!id) return;
   try{
     const r=await fetch(docUrl(id));
-    if(r.status===404){ remoteOk=true; return paintSync(); }
+    if(r.status===404){ remoteOk=null; return paintSync(); }   /* nothing stored yet: not "synced", just empty */
     if(!r.ok){ remoteOk=false; return paintSync(); }
     const j=await r.json(); const blob=j.fields&&j.fields.blob&&j.fields.blob.stringValue;
     if(blob){ const rem=JSON.parse(blob); if((rem.updatedAt||0)>(S.updatedAt||0)){ const key=S.key; S=Object.assign(load(),rem,{key}); store(LS,JSON.stringify(S)); render(); } }
